@@ -1,0 +1,50 @@
+# Local Supabase stack only (npm run db:start). No secrets here.
+# Never run `supabase config push`: it would overwrite the hosted auth settings.
+project_id = "arcade-vault"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+# Catalog rows come from the migrations
+[db.seed]
+enabled = false
+
+# Same auth rules as the hosted projects (specs 22 and 24)
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = [
+  "http://localhost:3000/auth/callback",
+  "http://localhost:3100/auth/callback",
+]
+minimum_password_length = 8
+password_requirements = "lower_upper_letters_digits_symbols"
+
+[auth.email]
+enable_confirmations = true
+
+# Used by /api/health/supabase
+[storage]
+enabled = true
+
+# Not used by the app
+[realtime]
+enabled = false
+
+[studio]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+# Enable to read the sign-up and reset emails at http://localhost:54324
+[local_smtp]
+enabled = false
+port = 54324

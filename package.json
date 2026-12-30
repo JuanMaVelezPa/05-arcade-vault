@@ -10,7 +10,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:start": "npx --yes supabase@3.8.0 start",
+    "db:stop": "npx --yes supabase@3.8.0 stop --no-backup"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
