@@ -5,7 +5,14 @@ import { cache } from "react";
 import { formatScoreDate } from "./format";
 import type { Database } from "./supabase/database.types";
 import { getSupabase } from "./supabase/server";
-import type { Champion, Game, RecentScore, ScoreRow, TopPlayer } from "./types";
+import type {
+  Champion,
+  Game,
+  RecentScore,
+  ScoreRow,
+  TopPlayer,
+  TopPlayers,
+} from "./types";
 
 type GameRow = Database["public"]["Tables"]["games"]["Row"];
 type StatsRow = Database["public"]["Views"]["game_stats"]["Row"];
@@ -161,15 +168,16 @@ export async function getRecentScores(limit: number): Promise<RecentScore[]> {
 const TOP_PLAYERS_WINDOW_MS = 24 * 60 * 60 * 1000;
 const TOP_PLAYERS_SCAN = 200;
 
-// Best single score per player in the last 24 hours (rolling, UTC)
-export async function getTopPlayers(limit: number): Promise<TopPlayer[]> {
+// Best single score per player, optionally only from `since` (ISO) onwards
+async function getBestPerPlayer(
+  limit: number,
+  since?: string,
+): Promise<TopPlayer[]> {
   const supabase = await getSupabase();
-  const since = new Date(Date.now() - TOP_PLAYERS_WINDOW_MS).toISOString();
+  let query = supabase.from("scores").select("player_name, game_id, score");
+  if (since) query = query.gte("created_at", since);
   const [scores, games] = await Promise.all([
-    supabase
-      .from("scores")
-      .select("player_name, game_id, score")
-      .gte("created_at", since)
+    query
       .order("score", { ascending: false })
       .order("created_at", { ascending: true })
       .limit(TOP_PLAYERS_SCAN),
@@ -188,4 +196,12 @@ export async function getTopPlayers(limit: number): Promise<TopPlayer[]> {
   return [...best]
     .slice(0, limit)
     .map(([player, score], i) => ({ rank: i + 1, player, score }));
+}
+
+// The last 24 hours (rolling, UTC), or all time when nobody scored in that window
+export async function getTopPlayers(limit: number): Promise<TopPlayers> {
+  const since = new Date(Date.now() - TOP_PLAYERS_WINDOW_MS).toISOString();
+  const today = await getBestPerPlayer(limit, since);
+  if (today.length > 0) return { period: "today", players: today };
+  return { period: "all-time", players: await getBestPerPlayer(limit) };
 }

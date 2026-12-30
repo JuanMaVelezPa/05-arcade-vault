@@ -34,5 +34,10 @@ export interface RecentScore {
 export interface TopPlayer {
   rank: number;
   player: string;
-  score: number; // best single score in the last 24h
+  score: number; // best single score in the TopPlayers period
+}
+
+export interface TopPlayers {
+  period: "today" | "all-time"; // today = rolling last 24h
+  players: TopPlayer[];
 }
