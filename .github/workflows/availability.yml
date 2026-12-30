@@ -1,0 +1,41 @@
+name: Availability
+
+on:
+  schedule:
+    # Mondays at 13:17 UTC (08:17 in Colombia). For a daily check, use "17 13 * * *"
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to check
+        default: https://arcade-vault.jotaeme.dev
+
+permissions:
+  contents: read
+
+jobs:
+  availability:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      # A failed run sends the normal GitHub email, so no secrets are needed
+      - name: Visit the site
+        env:
+          # Scheduled runs have no inputs
+          SITE_URL: ${{ inputs.url || 'https://arcade-vault.jotaeme.dev' }}
+        run: |
+          failed=0
+          # The health route also queries Supabase
+          for path in / /games /api/health/supabase; do
+            # A redirect is not a success either: only 200 counts
+            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+              --max-time 30 --retry 3 --retry-delay 15 --retry-all-errors --fail \
+              "${SITE_URL%/}$path") || true
+            if [[ "$status" == 200 ]]; then
+              echo "OK   $path"
+            else
+              echo "::error::$path returned ${status/000/no response} on $SITE_URL"
+              failed=1
+            fi
+          done
+          exit "$failed"
