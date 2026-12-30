@@ -143,6 +143,7 @@ Versioning rules:
 - **Yes (user decision):** the first release is `v1.0.0`. The `v2.6.0` in the footer came from the prototype and has no history behind it.
 - **Yes (user decision):** CodeQL, release by tag and a ruleset. No Dependabot.
 - **Yes (default):** CodeQL is not a required check, as in `branch-hub`. A new query release must not block unrelated work.
+- **Yes (user decision, during implementation):** CodeQL ignores `references/`, as ESLint and Prettier do. Its first run on `main` reported `js/xss-through-dom` in a self-extracting design prototype, which is never built or served and only renders its own content.
 - **Yes (default):** the administrator can bypass the ruleset, as in `branch-hub`, and no approvals are required because there is one maintainer.
 - **Yes (default):** Node 24, the version already used on the development machine. Vitest 5 does not support Node 20 types.
 - **Yes (default):** the Supabase CLI runs through a pinned `npx`, not as a dependency, so Vercel does not download it on each build.

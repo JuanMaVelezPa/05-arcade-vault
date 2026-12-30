@@ -33,5 +33,9 @@ jobs:
         with:
           languages: javascript-typescript
           build-mode: none
+          # Design prototypes and reference games: never built or served
+          config: |
+            paths-ignore:
+              - references
 
       - uses: github/codeql-action/analyze@v4
