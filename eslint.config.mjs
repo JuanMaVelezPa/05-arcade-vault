@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Playwright output
+    "playwright-report/**",
+    "test-results/**",
     // Static design/gameplay references, not app code.
     "references/**",
   ]),
