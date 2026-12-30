@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 
 import AuthForm from "@/components/AuthForm";
 import { safeNext } from "@/lib/auth";
+import { NO_INDEX } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Reset password · Arcade Vault" };
+export const metadata: Metadata = {
+  title: "Reset password · Arcade Vault",
+  robots: NO_INDEX,
+};
 
 export default async function ForgotPasswordPage({
   searchParams,

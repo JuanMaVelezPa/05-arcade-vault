@@ -2,6 +2,12 @@ import HomeLanding from "@/components/HomeLanding";
 import { getCurrentUser } from "@/lib/auth";
 import { getGames, getRecentScores, getTopPlayers } from "@/lib/catalog";
 import { formatTimeAgo } from "@/lib/format";
+import { pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export default async function HomePage() {
   const [games, user, recent, topPlayers] = await Promise.all([

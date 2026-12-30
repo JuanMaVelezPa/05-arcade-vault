@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import { getCurrentUser } from "@/lib/auth";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import packageJson from "@/package.json";
 import "./globals.css";
 
@@ -53,8 +54,10 @@ const courierPrime = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Arcade Vault",
-  description: "Online arcade platform for retro games and score leaderboards",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
