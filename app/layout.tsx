@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import { getCurrentUser } from "@/lib/auth";
+import packageJson from "@/package.json";
 import "./globals.css";
 
 // Self-hosted from public/fonts (no network access needed at build time).
@@ -70,7 +71,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Nav user={user} />
           {children}
           <footer className="av-footer">
-            © 2026 ARCADE VAULT · MADE WITH PIXELS AND NEON · v2.6.0
+            © 2026 ARCADE VAULT · MADE WITH PIXELS AND NEON · v
+            {packageJson.version}
           </footer>
         </div>
       </body>
