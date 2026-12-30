@@ -43,8 +43,8 @@ create policy "signed-in users submit their own score" on public.scores
 
 ## Identified risks
 
-| Risk | Mitigation |
-| ---- | ---------- |
+| Risk                                                   | Mitigation                                                |
+| ------------------------------------------------------ | --------------------------------------------------------- |
 | Contact form used to send huge or header-injected mail | Length and control-character checks before calling Resend |
-| Policy rewrite leaves a window with no insert policy | Drop and create in one transaction |
-| Re-running 0009 deletes all scores | Register history only, never re-apply |
+| Policy rewrite leaves a window with no insert policy   | Drop and create in one transaction                        |
+| Re-running 0009 deletes all scores                     | Register history only, never re-apply                     |

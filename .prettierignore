@@ -7,3 +7,4 @@ references/
 .playwright-mcp/
 .playwright-screenshots/
 next-env.d.ts
+.claude/settings.local.json
