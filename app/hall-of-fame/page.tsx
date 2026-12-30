@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { getChampions, getGames, getTopScores } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/site";
 import type { Champion, ScoreRow } from "@/lib/types";
+
+// ?game= only changes the tab, so every variant shares this canonical URL
+export const metadata = pageMetadata({
+  title: "Hall of Fame",
+  description:
+    "The champion of every Arcade Vault game, and the top scores behind each title.",
+  path: "/hall-of-fame",
+  siteImage: true,
+});
 
 const EMPTY = "NO SCORES YET — BE THE FIRST";
 

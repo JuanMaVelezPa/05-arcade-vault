@@ -4,6 +4,17 @@ All notable changes to Arcade Vault are documented here. Versions are `vMAJOR.MI
 
 ## Unreleased
 
+## v1.1.0
+
+**A new home at [arcade-vault.jotaeme.dev](https://arcade-vault.jotaeme.dev).** The old address redirects there. Browsers store the session and the sound and skin preferences per address, so you need to sign in and choose them again once.
+
+- **Share images:** a link to the site or to a game now shows a card with its title and colour.
+- **Search engines:** every public page has its own title, description and canonical URL, and there is a sitemap. Account pages and the player stay out of search results.
+- **Top players:** when nobody has played in the last 24 hours, the home page shows the best players of all time instead of an empty list.
+- **Fix:** a long Google or GitHub name is cut at a complete word (`JUAN`, not `JUAN MANUE`). Migration `0013` also corrects existing names.
+- **Fix:** the home page says `1 RUN SAVED` in the singular, and the values of each score row no longer join when copied.
+- **Repository:** MIT license, a new README with screenshots, and a weekly check that the site and its database respond.
+
 ## v1.0.0
 
 **First tagged release.** An online arcade with retro canvas games and a leaderboard per game.

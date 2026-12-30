@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
-import type { Game, RecentScore, TopPlayer } from "@/lib/types";
+import { runsLabel } from "@/lib/format";
+import type { Game, RecentScore, TopPlayers } from "@/lib/types";
 
 function useReveal() {
   useEffect(() => {
@@ -253,18 +254,18 @@ export default function HomeLanding({
   games: Game[];
   user: CurrentUser | null;
   recent: RecentScoreRow[];
-  topPlayers: TopPlayer[];
+  topPlayers: TopPlayers;
 }) {
   useReveal();
   const router = useRouter();
 
   const totalRuns = games.reduce((sum, g) => sum + g.plays, 0);
-  const topScore = topPlayers[0]?.score ?? 0;
+  const topScore = topPlayers.players[0]?.score ?? 0;
   const stats = [
     { n: String(games.length), u: "GAMES", s: "AND COUNTING" },
     {
       n: totalRuns.toLocaleString("en-US"),
-      u: "RUNS SAVED",
+      u: runsLabel(totalRuns),
       s: "BY PLAYERS WORLDWIDE",
     },
     { n: "GLOBAL", u: "RANKING", s: "COMPETE WITH THE WORLD" },
@@ -366,8 +367,8 @@ export default function HomeLanding({
               className="stat-block"
               style={{ transitionDelay: i * 90 + "ms" }}
             >
-              <div className="stat-n neon-yellow">{st.n}</div>
-              <div className="stat-u pixel">{st.u}</div>
+              <div className="stat-n neon-yellow">{st.n}</div>{" "}
+              <div className="stat-u pixel">{st.u}</div>{" "}
               <div className="stat-s">{st.s}</div>
             </div>
           ))}
@@ -403,11 +404,11 @@ export default function HomeLanding({
                     }
                   >
                     {r.player}
-                  </span>
-                  <span className="tk-mid">▸ {r.gameTitle}</span>
+                  </span>{" "}
+                  <span className="tk-mid">▸ {r.gameTitle}</span>{" "}
                   <span className="tk-s">
                     +{r.score.toLocaleString("en-US")}
-                  </span>
+                  </span>{" "}
                   <span className="tk-t">{r.ago}</span>
                 </div>
               ))}
@@ -417,7 +418,8 @@ export default function HomeLanding({
           <div className="activity-card">
             <div className="ac-head">
               <div className="ac-title pixel neon-magenta">
-                ▸ TOP PLAYERS · TODAY
+                ▸ TOP PLAYERS ·{" "}
+                {topPlayers.period === "today" ? "TODAY" : "ALL TIME"}
               </div>
               <button
                 className="lb-link"
@@ -427,10 +429,10 @@ export default function HomeLanding({
               </button>
             </div>
             <div className="top-list">
-              {topPlayers.length === 0 && (
-                <div className="ac-empty">NO SCORES IN THE LAST 24 HOURS</div>
+              {topPlayers.players.length === 0 && (
+                <div className="ac-empty">NO SCORES YET — BE THE FIRST</div>
               )}
-              {topPlayers.map((r, i) => (
+              {topPlayers.players.map((r, i) => (
                 <div
                   key={i}
                   className={
@@ -446,14 +448,14 @@ export default function HomeLanding({
                 >
                   <span className="tp-rk">
                     #{String(r.rank).padStart(2, "0")}
-                  </span>
+                  </span>{" "}
                   <span className="tp-bar">
                     <span
                       className="tp-fill"
                       style={{ width: (r.score / topScore) * 100 + "%" }}
                     ></span>
                   </span>
-                  <span className="tp-p">{r.player}</span>
+                  <span className="tp-p">{r.player}</span>{" "}
                   <span className="tp-s">
                     {r.score.toLocaleString("en-US")}
                   </span>

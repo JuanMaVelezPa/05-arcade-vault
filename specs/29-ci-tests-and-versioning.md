@@ -1,6 +1,6 @@
 # 29 — CI, tests and versioned releases
 
-**State:** Approved
+**State:** Implemented
 **Depends on:** 22-auth-sign-in-sign-up, 23-require-sign-in-for-scores, 24-security-hardening, 27-production-migration, 28-contact-fix-and-live-activity
 **Date:** 2026-12-30
 

@@ -3,6 +3,11 @@ export function formatPlays(plays: number): string {
   return plays === 0 ? "NEW" : plays.toLocaleString("en-US");
 }
 
+// Unit under the saved-runs counter: only 1 is singular
+export function runsLabel(runs: number): "RUN SAVED" | "RUNS SAVED" {
+  return runs === 1 ? "RUN SAVED" : "RUNS SAVED";
+}
+
 // DD/MM/YYYY in UTC, so every visitor sees the same date for a score
 export function formatScoreDate(iso: string): string {
   const d = new Date(iso);

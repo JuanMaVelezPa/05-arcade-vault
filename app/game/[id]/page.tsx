@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getGame, getTopScores } from "@/lib/catalog";
 import { formatPlays } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -11,7 +12,11 @@ export async function generateMetadata({
   const { id } = await params;
   const game = await getGame(id);
   if (!game) return { title: "Game not found · Arcade Vault" };
-  return { title: `${game.title} · Arcade Vault`, description: game.short };
+  return pageMetadata({
+    title: game.title,
+    description: game.short,
+    path: `/game/${game.id}`,
+  });
 }
 
 export default async function GameDetailPage({

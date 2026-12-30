@@ -25,4 +25,12 @@ test("a signed-in player saves a score and appears on the leaderboard", async ({
 
   await page.goto("/game/tetris");
   await expect(leaderboard).toContainText(username);
+
+  // Only reachable with a session, so its noindex is checked here
+  await page.goto("/reset-password");
+  await expect(page).toHaveURL(/\/reset-password$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
 });

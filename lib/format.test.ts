@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { formatPlays, formatScoreDate, formatTimeAgo } from "@/lib/format";
+import {
+  formatPlays,
+  formatScoreDate,
+  formatTimeAgo,
+  runsLabel,
+} from "@/lib/format";
 
 describe("formatPlays", () => {
   it("shows NEW for a game without plays", () => {
@@ -10,6 +15,16 @@ describe("formatPlays", () => {
   it("groups thousands with commas", () => {
     expect(formatPlays(1)).toBe("1");
     expect(formatPlays(1234567)).toBe("1,234,567");
+  });
+});
+
+describe("runsLabel", () => {
+  it.each([
+    [0, "RUNS SAVED"],
+    [1, "RUN SAVED"],
+    [2, "RUNS SAVED"],
+  ])("%i reads as %s", (runs, expected) => {
+    expect(runsLabel(runs)).toBe(expected);
   });
 });
 
