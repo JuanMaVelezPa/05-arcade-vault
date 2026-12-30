@@ -44,7 +44,7 @@ The `6201 d ago` in the technical debt list is not a wrong date. The score `+620
 - A screen to choose or change the username. It deserves its own spec.
 - A longer username, or keeping accents (`VÉLEZ` still becomes `V_LEZ`).
 - Links in the `PersonalBranding` and `jotaeme-dev` repos: CVs, GitHub profile and the `/apps` card.
-- The local folder name, which stays `05-arcade-vault`.
+- The local folder name. It was renamed to `arcade-vault` by hand after the release (see Decisions).
 - An email sender on `jotaeme.dev`, analytics, structured data (JSON-LD), a web manifest and a new favicon.
 - A Spanish version of the site or the README.
 
@@ -123,7 +123,7 @@ export function getTopPlayers(limit: number): Promise<TopPlayers>;
 - [x] GitHub detects the MIT license, and the README says that it does not cover fonts, game assets or game names.
 - [x] Every link and image in the README works, and `05-arcade-vault` and `lyart-three` do not appear in it.
 - [x] `github.com/JuanMaVelezPa/arcade-vault` opens the repo, and the old address redirects to it.
-- [ ] A merge after the rename deploys to Vercel.
+- [x] A merge after the rename deploys to Vercel.
 - [x] The footer shows `v1.1.0` and the GitHub Release exists.
 
 ## Decisions
@@ -141,7 +141,7 @@ export function getTopPlayers(limit: number): Promise<TopPlayers>;
 - **Yes (default):** the canonical domain is a constant, not an environment variable. There is one public site, and it is not a secret.
 - **Yes (default):** screenshots use sample players from the local stack, not real users.
 - **Yes (default):** `v1.1.0`, because share images and the all-time list are new features.
-- **No:** rename the local folder. It would break local paths and add nothing for a visitor.
+- **Changed after the release (user decision):** the local folder is now `arcade-vault`, like the repository. The first decision was to keep `05-arcade-vault`, so as not to break local paths; the only one in the repo was in `references/production-readonly-connection.md`, and it is corrected.
 
 ## Identified risks
 
