@@ -5,40 +5,21 @@ import { headers } from "next/headers";
 
 import { safeNext } from "@/lib/auth";
 import { getSupabase } from "@/lib/supabase/server";
+import {
+  MAX_PASSWORD,
+  MIN_PASSWORD,
+  cleanEmail,
+  cleanUsername,
+  validPassword,
+} from "@/lib/validation";
 
 export type AuthResult = { ok: true } | { ok: false; error: string };
 export type RedirectResult =
   { ok: true; redirectTo: string } | { ok: false; error: string };
 
-// Same username rule as scores.player_name and the profiles CHECK constraint
-const USERNAME = /^[A-Z0-9_ ]{1,10}$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MAX_EMAIL = 254;
-const MIN_PASSWORD = 8;
-const MAX_PASSWORD = 72; // bcrypt limit
-
 const GENERIC_ERROR = "SOMETHING WENT WRONG — TRY AGAIN";
 const INVALID_EMAIL = "ENTER A VALID EMAIL";
 const INVALID_PASSWORD = `PASSWORD NEEDS ${MIN_PASSWORD}-${MAX_PASSWORD} CHARACTERS WITH UPPERCASE, LOWERCASE, A DIGIT AND A SYMBOL`;
-
-// Server Actions are reachable by direct POST, so don't trust the declared types
-function cleanEmail(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  const email = value.trim();
-  return email.length <= MAX_EMAIL && EMAIL.test(email) ? email : null;
-}
-
-function validPassword(value: unknown): value is string {
-  return (
-    typeof value === "string" &&
-    value.length >= MIN_PASSWORD &&
-    value.length <= MAX_PASSWORD &&
-    /[a-z]/.test(value) &&
-    /[A-Z]/.test(value) &&
-    /[0-9]/.test(value) &&
-    /[^A-Za-z0-9]/.test(value)
-  );
-}
 
 async function getOrigin(): Promise<string> {
   const h = await headers();
@@ -60,11 +41,8 @@ export async function signUp(input: {
   if (!validPassword(input.password)) {
     return { ok: false, error: INVALID_PASSWORD };
   }
-  const username =
-    typeof input.username === "string"
-      ? input.username.trim().toUpperCase()
-      : "";
-  if (!USERNAME.test(username)) {
+  const username = cleanUsername(input.username);
+  if (!username) {
     return { ok: false, error: "USERNAME: 1-10 LETTERS, DIGITS OR _" };
   }
 

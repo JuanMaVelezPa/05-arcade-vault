@@ -1,0 +1,37 @@
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Mondays 06:23 UTC: new queries can find problems in code that did not change
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its previous run
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Not a required check: a new query release must not block unrelated work
+jobs:
+  analyze:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # Publishes the results in the Security tab
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # build-mode none reads the source without compiling it
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@v4

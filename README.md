@@ -13,11 +13,32 @@ npx skills@latest add Klerith/fernando-skills
 ## Commands
 
 ```bash
-npm run dev     # start dev server (Next.js, Turbopack)
-npm run build   # production build
-npm run start   # run production build
-npm run lint    # ESLint
+npm run dev           # start dev server (Next.js, Turbopack)
+npm run build         # production build
+npm run start         # run production build
+npm run lint          # ESLint
+npm run format:check  # Prettier
+npm run typecheck     # TypeScript
+npm test              # unit tests (Vitest)
 ```
+
+Needs Node 24 (`nvm use`).
+
+## Smoke tests
+
+Playwright runs against a local Supabase, never against a hosted project. Needs Docker, and Chromium the first time:
+
+```bash
+npx playwright install chromium
+
+npm run db:start   # local database, built from the migrations
+npm run test:e2e   # build the app and run the suite
+npm run db:stop    # stop it and delete its data
+```
+
+## Releases
+
+Versions are listed in [CHANGELOG.md](CHANGELOG.md). Pushing a `vX.Y.Z` tag on `main` publishes the GitHub Release.
 
 ## Test on a phone (WSL + localtunnel)
 
