@@ -6,8 +6,8 @@ Spec: `specs/27-production-migration.md`. Claude has no access to Production, so
 
 | Item                                                                                       | How                                                                        |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Tables, views, functions, triggers, RLS policies, grants                                   | Migrations `supabase/migrations/0001…0011`                                 |
-| `games` catalog rows (asteroids, tetris, arkanoid, snake, frogger; `sort_order` 9–13)      | Same migrations (0001–0007 seed and clean up)                              |
+| Tables, views, functions, triggers, RLS policies, grants                                   | Migrations `supabase/migrations/0001…0012`                                 |
+| `games` catalog rows (asteroids, tetris, arkanoid, snake, frogger; `sort_order` 9–13)      | Same migrations (0001–0007 seed and clean up, 0012 publishes Frogger)                              |
 | Auth settings, OAuth providers, SMTP, URL config, rate limits                              | Dashboard, by hand (step 3)                                                |
 | App environment variables                                                                  | Hosting provider (step 4)                                                  |
 | Dev users, profiles, scores (1 / 1 / 4 rows, test data)                                    | **Not migrated.** Production starts with empty leaderboards.               |
@@ -28,13 +28,13 @@ Migration `0010` is now guarded: it only revokes on `rls_auto_enable()` when tha
 ```bash
 npx supabase login
 npx supabase link --project-ref <PROD_REF>      # asks for the database password
-npx supabase db push --dry-run                  # must list 0001 … 0011, nothing else
+npx supabase db push --dry-run                  # must list 0001 … 0012, nothing else
 npx supabase db push
 ```
 
 If the CLI asks for `supabase/config.toml`, run `npx supabase init` first and do not commit anything with secrets.
 
-**Option B, SQL Editor:** open each file in `supabase/migrations/` in order (0001 → 0011) and run it, one at a time, stopping at the first error. The history table is not filled this way, so future `db push` would try to re-run everything; use Option A for the long term.
+**Option B, SQL Editor:** open each file in `supabase/migrations/` in order (0001 → 0012) and run it, one at a time, stopping at the first error. The history table is not filled this way, so future `db push` would try to re-run everything; use Option A for the long term.
 
 ## 2. Verify
 
