@@ -1,6 +1,6 @@
 # 30 — Public presentation: name, domain, README and SEO
 
-**State:** Approved
+**State:** Implemented
 **Depends on:** 22-auth-sign-in-sign-up, 27-production-migration, 28-contact-fix-and-live-activity, 29-ci-tests-and-versioning
 **Date:** 2026-12-30
 
@@ -104,27 +104,27 @@ export function getTopPlayers(limit: number): Promise<TopPlayers>;
 
 ## Acceptance criteria
 
-- [ ] With one saved run, the home page shows `RUN SAVED`; with zero or two, `RUNS SAVED`.
-- [ ] The text of a LATEST SCORES row has a space between the score and the time, such as `+620 1 d ago`.
-- [ ] With scores in the last 24 hours, the title is `TOP PLAYERS · TODAY`. With older scores only, it is `TOP PLAYERS · ALL TIME` and the list has rows.
-- [ ] On the local stack, a new user with the full name `Juan Manuel Velez` gets the username `JUAN`, and a second one gets `JUAN1`.
-- [ ] Migration `0013` changes an existing `JUAN MANUE` in `profiles` and `scores`, leaves form usernames untouched, and changes nothing when it runs again.
-- [ ] No name on the Production home page is cut in the middle of a word.
-- [ ] `https://arcade-vault.jotaeme.dev/` returns 200 with a valid certificate.
-- [ ] `https://arcade-vault-lyart-three.vercel.app/games` returns 308 to `https://arcade-vault.jotaeme.dev/games`.
-- [ ] Sign-in with email, Google and GitHub ends on the new domain, and a score can be saved there.
-- [ ] `/`, `/games`, `/hall-of-fame`, `/about` and `/game/tetris` have a canonical URL on the new domain, `og:title`, `og:description` and `og:image`.
-- [ ] The share images of the site and of the five games return 200 as `image/png`, 1200×630.
-- [ ] `/sitemap.xml` lists the four public pages and the five published games, and nothing else.
-- [ ] `/robots.txt` allows crawling and points to the sitemap.
-- [ ] The four account pages and `/player/tetris` include `noindex`.
-- [ ] `quality`, `unit` and `e2e` pass, and the smoke suite covers the metadata, the sitemap and the share images.
-- [ ] The availability workflow passes when run by hand, and fails with a URL that does not respond.
-- [ ] GitHub detects the MIT license, and the README says that it does not cover fonts, game assets or game names.
-- [ ] Every link and image in the README works, and `05-arcade-vault` and `lyart-three` do not appear in it.
-- [ ] `github.com/JuanMaVelezPa/arcade-vault` opens the repo, and the old address redirects to it.
+- [x] With one saved run, the home page shows `RUN SAVED`; with zero or two, `RUNS SAVED`.
+- [x] The text of a LATEST SCORES row has a space between the score and the time, such as `+620 1 d ago`.
+- [x] With scores in the last 24 hours, the title is `TOP PLAYERS · TODAY`. With older scores only, it is `TOP PLAYERS · ALL TIME` and the list has rows.
+- [x] On the local stack, a new user with the full name `Juan Manuel Velez` gets the username `JUAN`, and a second one gets `JUAN1`.
+- [x] Migration `0013` changes an existing `JUAN MANUE` in `profiles` and `scores`, leaves form usernames untouched, and changes nothing when it runs again.
+- [x] No name on the Production home page is cut in the middle of a word.
+- [x] `https://arcade-vault.jotaeme.dev/` returns 200 with a valid certificate.
+- [x] `https://arcade-vault-lyart-three.vercel.app/games` returns 308 to `https://arcade-vault.jotaeme.dev/games`.
+- [x] Sign-in with email, Google and GitHub ends on the new domain, and a score can be saved there.
+- [x] `/`, `/games`, `/hall-of-fame`, `/about` and `/game/tetris` have a canonical URL on the new domain, `og:title`, `og:description` and `og:image`.
+- [x] The share images of the site and of the five games return 200 as `image/png`, 1200×630.
+- [x] `/sitemap.xml` lists the four public pages and the five published games, and nothing else.
+- [x] `/robots.txt` allows crawling and points to the sitemap.
+- [x] The four account pages and `/player/tetris` include `noindex`.
+- [x] `quality`, `unit` and `e2e` pass, and the smoke suite covers the metadata, the sitemap and the share images.
+- [x] The availability workflow passes when run by hand, and fails with a URL that does not respond.
+- [x] GitHub detects the MIT license, and the README says that it does not cover fonts, game assets or game names.
+- [x] Every link and image in the README works, and `05-arcade-vault` and `lyart-three` do not appear in it.
+- [x] `github.com/JuanMaVelezPa/arcade-vault` opens the repo, and the old address redirects to it.
 - [ ] A merge after the rename deploys to Vercel.
-- [ ] The footer shows `v1.1.0` and the GitHub Release exists.
+- [x] The footer shows `v1.1.0` and the GitHub Release exists.
 
 ## Decisions
 
