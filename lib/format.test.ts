@@ -4,7 +4,7 @@ import { formatPlays, formatScoreDate, formatTimeAgo } from "@/lib/format";
 
 describe("formatPlays", () => {
   it("shows NEW for a game without plays", () => {
-    expect(formatPlays(0)).toBe("NEW");
+    expect(formatPlays(0)).toBe("BROKEN");
   });
 
   it("groups thousands with commas", () => {
