@@ -32,7 +32,7 @@ npx supabase db push --dry-run                  # must list 0001 … 0012, nothi
 npx supabase db push
 ```
 
-If the CLI asks for `supabase/config.toml`, run `npx supabase init` first and do not commit anything with secrets.
+**Never run `npx supabase config push`.** `supabase/config.toml` is only for the local stack (spec 29) and would overwrite the auth settings of step 3.
 
 **Option B, SQL Editor:** open each file in `supabase/migrations/` in order (0001 → 0012) and run it, one at a time, stopping at the first error. The history table is not filled this way, so future `db push` would try to re-run everything; use Option A for the long term.
 
