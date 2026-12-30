@@ -22,7 +22,7 @@ PROD_RO_URL="postgresql://claude_readonly.hciafxugihqydutjvpyq:<put_in_env>@aws-
 ## 3. Connect
 
 ```bash
-cd ~/jmvelez/Udemy/ClaudeCode/05-arcade-vault
+cd /mnt/data/apps/arcade-vault
 set -a; source .env.local; set +a
 psql "$PROD_RO_URL"
 ```
