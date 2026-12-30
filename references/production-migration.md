@@ -6,7 +6,7 @@ Spec: `specs/27-production-migration.md`. Claude has no access to Production, so
 
 | Item                                                                                       | How                                                                        |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Tables, views, functions, triggers, RLS policies, grants                                   | Migrations `supabase/migrations/0001…0012`                                 |
+| Tables, views, functions, triggers, RLS policies, grants                                   | Migrations `supabase/migrations/0001…0013`                                 |
 | `games` catalog rows (asteroids, tetris, arkanoid, snake, frogger; `sort_order` 9–13)      | Same migrations (0001–0007 seed and clean up, 0012 publishes Frogger)                              |
 | Auth settings, OAuth providers, SMTP, URL config, rate limits                              | Dashboard, by hand (step 3)                                                |
 | App environment variables                                                                  | Hosting provider (step 4)                                                  |
@@ -28,13 +28,13 @@ Migration `0010` is now guarded: it only revokes on `rls_auto_enable()` when tha
 ```bash
 npx supabase login
 npx supabase link --project-ref <PROD_REF>      # asks for the database password
-npx supabase db push --dry-run                  # must list 0001 … 0012, nothing else
+npx supabase db push --dry-run                  # must list 0001 … 0013, nothing else
 npx supabase db push
 ```
 
 **Never run `npx supabase config push`.** `supabase/config.toml` is only for the local stack (spec 29) and would overwrite the auth settings of step 3.
 
-**Option B, SQL Editor:** open each file in `supabase/migrations/` in order (0001 → 0012) and run it, one at a time, stopping at the first error. The history table is not filled this way, so future `db push` would try to re-run everything; use Option A for the long term.
+**Option B, SQL Editor:** open each file in `supabase/migrations/` in order (0001 → 0013) and run it, one at a time, stopping at the first error. The history table is not filled this way, so future `db push` would try to re-run everything; use Option A for the long term.
 
 ## 2. Verify
 
@@ -58,7 +58,7 @@ The `table_privileges` and `column_privileges` lists also show Supabase's defaul
 Copied from specs 22 and 24.
 
 - **Authentication → Sign In / Providers → Email**: enabled; **Confirm email** on; minimum password length **8**; password requirements **lowercase, uppercase, digits and symbols**; **Prevent use of leaked passwords** on (Pro plan only).
-- **URL Configuration**: Site URL = the production domain; Redirect URLs include `https://<domain>/auth/callback`.
+- **URL Configuration**: Site URL = `https://arcade-vault.jotaeme.dev`; Redirect URLs include `https://arcade-vault.jotaeme.dev/auth/callback`. Supabase also accepts any URL on the host of the Site URL, so before changing the Site URL add the old address as `https://<old-domain>/auth/callback**` (the `**` allows `?next=`).
 - **Google**: in Google Cloud, add `https://<PROD_REF>.supabase.co/auth/v1/callback` to the OAuth client's authorized redirect URIs (the Dev client can be reused) and the production domain to authorized JavaScript origins. Paste client ID and secret into Production → Providers → Google.
 - **GitHub**: an OAuth App has a single callback URL, so create a **second OAuth App** with `https://<PROD_REF>.supabase.co/auth/v1/callback`, and paste its ID and secret into Production → Providers → GitHub.
 - **Email templates**: Confirm signup and Reset password must keep `{{ .ConfirmationURL }}`.
@@ -89,7 +89,7 @@ Copied from specs 22 and 24.
 
 ## 6. From now on
 
-Every new `000N_*.sql` is applied to Dev first (Supabase MCP), then to Production with `npx supabase db push`. Do not change the Production schema by hand in the dashboard.
+Every new `000N_*.sql` is applied to Dev first (Supabase MCP), then to Production with `npx supabase db push`. Do not change the Production schema by hand in the dashboard. If a file was pasted in the SQL Editor anyway, record it with `npx supabase migration repair --status applied 000N`.
 
 ## Rollback
 
